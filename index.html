@@ -1,519 +1,937 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brahim Timezghine | Senior Software Engineer Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brahim Timezghine · Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer — Python, C#, Flutter, ERP, SQL Server, Open Source. 15+ years. 50+ Flutter packages. 17+ npm packages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- SEO META -->
-  <meta name="description" content="Senior Software Engineer specializing in Python, C#, Flutter, ERP systems, SQL Server and Open Source development.">
-  <meta name="keywords" content="Python, C#, Flutter, ERP, SQL Server, Open Source, Developer Portfolio">
+<style>
+/* ══════════════════════════════════════════════════════════
+   RESET & DESIGN TOKENS
+══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#020408;--bg2:#060c14;--bg3:#0a1120;
+  --border:rgba(255,255,255,.06);--border-glow:rgba(99,179,237,.25);
+  --text:#e8edf5;--muted:#6b7a96;
+  --a1:#63b3ed;--a2:#9f7aea;--a3:#48bb78;--a4:#f6ad55;--a5:#fc8181;--a6:#4fd1c5;
+  --radius:16px;--glass:rgba(255,255,255,.025);--glass2:rgba(255,255,255,.055);
+  --shadow:0 8px 40px rgba(0,0,0,.6);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:rgba(99,179,237,.3);color:#fff}
+a{color:var(--a1);text-decoration:none}
+a:hover{text-decoration:underline}
 
-  <!-- STYLE -->
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', sans-serif;
-    }
+/* ══════════════════════════════════════════════════════════
+   CANVAS BACKGROUND
+══════════════════════════════════════════════════════════ */
+#canvas-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-    body {
-      background: #0a0f1c;
-      color: #ffffff;
-      line-height: 1.6;
-    }
+/* ══════════════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1rem,4vw,3rem);height:62px;
+  background:rgba(2,4,8,.8);backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:.7rem;cursor:pointer}
+.nav-logo-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+  box-shadow:0 0 18px rgba(99,179,237,.4);
+}
+.nav-logo-text{
+  font-weight:800;font-size:.95rem;
+  background:linear-gradient(90deg,var(--a1),var(--a2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-tabs{display:flex;align-items:center;gap:.25rem}
+.nav-tab{
+  padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all .2s;border:1px solid transparent;
+  background:transparent;
+}
+.nav-tab:hover{color:var(--text);background:var(--glass2)}
+.nav-tab.active{color:var(--a1);background:rgba(99,179,237,.1);border-color:rgba(99,179,237,.25)}
+.nav-links-ext{display:flex;gap:.6rem;align-items:center}
+.nav-ext-btn{
+  padding:.4rem .9rem;border-radius:8px;font-size:.78rem;font-weight:600;
+  border:1px solid var(--border-glow);color:var(--a1);transition:all .2s;
+}
+.nav-ext-btn:hover{background:rgba(99,179,237,.1)}
 
-    a {
-      color: #38bdf8;
-      text-decoration: none;
-    }
+/* ══════════════════════════════════════════════════════════
+   PAGES SYSTEM
+══════════════════════════════════════════════════════════ */
+.page{display:none;position:relative;z-index:1;min-height:100vh;padding-top:62px}
+.page.active{display:block}
 
-    a:hover {
-      text-decoration: underline;
-    }
+/* ══════════════════════════════════════════════════════════
+   PAGE 1 — HERO
+══════════════════════════════════════════════════════════ */
+.hero{
+  min-height:calc(100vh - 62px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:4rem clamp(1.5rem,5vw,4rem) 3rem;position:relative;
+}
+.hero::before{
+  content:'';position:absolute;top:5%;left:50%;transform:translateX(-50%);
+  width:900px;height:600px;
+  background:radial-gradient(ellipse at center,rgba(99,179,237,.13) 0%,rgba(159,122,234,.09) 45%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.35rem 1.1rem;border-radius:999px;
+  border:1px solid rgba(99,179,237,.3);background:rgba(99,179,237,.08);
+  font-size:.75rem;font-weight:700;color:var(--a1);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:1.75rem;animation:fadeSlideDown .7s ease both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--a3);box-shadow:0 0 8px var(--a3);animation:pulse 2s infinite}
+.hero-name{
+  font-size:clamp(3rem,8vw,6rem);font-weight:900;line-height:1.0;letter-spacing:-.04em;
+  margin-bottom:.5rem;animation:fadeSlideDown .8s ease both .1s;
+}
+.hero-name .g{
+  background:linear-gradient(135deg,#63b3ed 0%,#9f7aea 40%,#48bb78 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title{
+  font-size:clamp(1rem,2.2vw,1.35rem);font-weight:500;color:var(--a1);
+  letter-spacing:.04em;margin-bottom:1rem;animation:fadeSlideDown .85s ease both .15s;
+  font-family:'JetBrains Mono',monospace;
+}
+.hero-sub{
+  max-width:660px;color:var(--muted);font-size:clamp(.95rem,1.8vw,1.1rem);
+  margin-bottom:2.5rem;animation:fadeSlideDown .9s ease both .2s;
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  margin-bottom:3.5rem;animation:fadeSlideDown 1s ease both .3s;
+}
+.btn-primary{
+  padding:.85rem 2.2rem;border-radius:11px;font-size:.9rem;font-weight:700;
+  background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;
+  box-shadow:0 0 30px rgba(99,179,237,.35);transition:all .25s;border:none;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(99,179,237,.55);text-decoration:none}
+.btn-outline{
+  padding:.85rem 2.2rem;border-radius:11px;font-size:.9rem;font-weight:700;
+  border:1px solid var(--border-glow);color:var(--text);transition:all .25s;
+  background:transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-outline:hover{background:var(--glass2);border-color:rgba(99,179,237,.5);text-decoration:none}
+.hero-stats{
+  display:flex;gap:clamp(1.5rem,4vw,3.5rem);flex-wrap:wrap;justify-content:center;
+  animation:fadeSlideDown 1.1s ease both .4s;
+}
+.stat-item{text-align:center}
+.stat-num{
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;
+}
+.stat-label{font-size:.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem}
+.stat-div{width:1px;height:44px;background:var(--border);align-self:center}
 
-    /* NAVBAR */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      padding: 20px 60px;
-      background: rgba(15, 23, 42, 0.9);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      backdrop-filter: blur(10px);
-    }
+/* ── ABOUT SECTION ── */
+.about-section{max-width:1200px;margin:0 auto;padding:5rem clamp(1.5rem,5vw,4rem)}
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem;align-items:start}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-card{
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--glass);
+  backdrop-filter:blur(20px);padding:2rem;
+}
+.about-avatar{
+  width:80px;height:80px;border-radius:50%;margin-bottom:1.25rem;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  box-shadow:0 0 30px rgba(99,179,237,.3);
+}
+.about-name{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.25rem}
+.about-role{font-size:.85rem;color:var(--a1);font-weight:600;margin-bottom:1rem;font-family:'JetBrains Mono',monospace}
+.info-row{display:flex;gap:.5rem;align-items:center;font-size:.83rem;color:var(--muted);margin-bottom:.5rem}
+.info-icon{width:18px;text-align:center}
+.links-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.profile-link{
+  padding:.35rem .85rem;border-radius:7px;font-size:.78rem;font-weight:600;
+  border:1px solid var(--border-glow);color:var(--a1);transition:all .2s;
+}
+.profile-link:hover{background:rgba(99,179,237,.1);text-decoration:none}
+.about-text{color:var(--muted);font-size:.95rem;line-height:1.75;margin-bottom:1.2rem}
+.about-highlight{
+  border-radius:12px;border:1px solid rgba(99,179,237,.2);background:rgba(99,179,237,.05);
+  padding:1.2rem 1.5rem;margin-top:1.5rem;
+}
+.highlight-title{font-size:.78rem;font-weight:700;color:var(--a1);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.highlight-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.highlight-list li{font-size:.87rem;color:var(--muted);display:flex;align-items:center;gap:.6rem}
+.highlight-list li::before{content:'▸';color:var(--a3);font-size:.8rem}
 
-    .navbar h1 {
-      font-size: 20px;
-      color: #38bdf8;
-    }
+/* ── SKILLS SECTION ── */
+.skills-section{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem) 5rem}
+.sec-eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a1);margin-bottom:.6rem}
+.sec-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-.025em;margin-bottom:.75rem}
+.sec-desc{color:var(--muted);font-size:.95rem;margin-bottom:2.5rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.skill-card{
+  border-radius:12px;border:1px solid var(--border);background:var(--glass);
+  backdrop-filter:blur(12px);padding:1.25rem;transition:all .3s;
+}
+.skill-card:hover{border-color:var(--border-glow);transform:translateY(-3px)}
+.skill-icon{font-size:1.75rem;margin-bottom:.6rem}
+.skill-name{font-size:.92rem;font-weight:700;margin-bottom:.4rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.skill-tag{
+  padding:.15rem .55rem;border-radius:999px;font-size:.68rem;font-weight:600;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);
+}
 
-    .nav-links a {
-      margin-left: 20px;
-      font-size: 14px;
-    }
+/* ── EXPERIENCE ── */
+.exp-section{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem) 5rem}
+.exp-timeline{display:flex;flex-direction:column;gap:1.25rem}
+.exp-card{
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--glass);
+  backdrop-filter:blur(16px);padding:1.5rem 1.75rem;
+  transition:all .3s;display:grid;grid-template-columns:auto 1fr;gap:1.25rem;
+}
+.exp-card:hover{border-color:var(--border-glow);transform:translateX(4px)}
+.exp-year-col{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:52px}
+.exp-year{
+  font-size:.7rem;font-weight:700;color:var(--a1);font-family:'JetBrains Mono',monospace;
+  text-transform:uppercase;letter-spacing:.05em;
+}
+.exp-line{flex:1;width:2px;background:linear-gradient(to bottom,var(--a1),transparent);min-height:20px;border-radius:2px}
+.exp-dot{width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 8px var(--a1);flex-shrink:0}
+.exp-company{font-size:1rem;font-weight:800;margin-bottom:.2rem}
+.exp-role{font-size:.8rem;color:var(--a1);font-weight:600;margin-bottom:.5rem;font-family:'JetBrains Mono',monospace}
+.exp-desc{font-size:.87rem;color:var(--muted);line-height:1.65}
 
-    /* HERO */
-    .hero {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      padding: 20px;
-    }
+/* ══════════════════════════════════════════════════════════
+   PAGE 2 — NPM PACKAGES
+══════════════════════════════════════════════════════════ */
+.pkg-page{padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:1400px;margin:0 auto}
+.pkg-page-hero{text-align:center;padding:2.5rem 1rem 3rem;position:relative}
+.pkg-page-hero::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:700px;height:300px;
+  background:radial-gradient(ellipse,rgba(248,165,27,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.npm-badge{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.4rem 1.25rem;
+  border-radius:999px;border:1px solid rgba(248,165,27,.35);background:rgba(248,165,27,.08);
+  font-size:.75rem;font-weight:700;color:#f8a51b;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.npm-hero-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.03em;margin-bottom:.75rem}
+.npm-hero-title span{
+  background:linear-gradient(135deg,#f8a51b,#fc8181);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.npm-hero-sub{color:var(--muted);font-size:1rem;margin-bottom:2.5rem}
+.npm-stats-bar{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.npm-stat{text-align:center}
+.npm-stat-num{font-size:1.8rem;font-weight:900;color:#f8a51b;line-height:1}
+.npm-stat-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
 
-    .hero h2 {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
+/* packages filter */
+.pkg-filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+.pkg-filter-btn{
+  padding:.4rem 1rem;border-radius:999px;font-size:.78rem;font-weight:600;
+  border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;
+  background:transparent;
+}
+.pkg-filter-btn:hover{border-color:var(--border-glow);color:var(--text)}
+.pkg-filter-btn.on{background:rgba(248,165,27,.15);border-color:rgba(248,165,27,.4);color:#f8a51b}
 
-    .hero p {
-      font-size: 18px;
-      color: #94a3b8;
-      max-width: 700px;
-    }
+/* npm package cards */
+.npm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.25rem}
+.npm-card{
+  --cc:#f8a51b;
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--glass);
+  backdrop-filter:blur(18px);overflow:hidden;transition:all .3s cubic-bezier(.25,.8,.25,1);
+  display:flex;flex-direction:column;
+}
+.npm-card:hover{transform:translateY(-5px);border-color:var(--cc);box-shadow:0 16px 50px rgba(0,0,0,.45),0 0 30px -8px var(--cc)}
+.npm-card-top{height:3px;background:linear-gradient(90deg,var(--cc),transparent)}
+.npm-card-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.npm-card-header{display:flex;align-items:flex-start;gap:.85rem;margin-bottom:1rem}
+.npm-card-icon{
+  width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 30%,transparent),transparent);
+  border:1px solid color-mix(in srgb,var(--cc) 25%,transparent);
+}
+.npm-card-name{font-size:1rem;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:.2rem;color:var(--text)}
+.npm-card-version{font-size:.7rem;color:var(--cc);font-weight:600;background:color-mix(in srgb,var(--cc) 12%,transparent);padding:.1rem .5rem;border-radius:4px;display:inline-block}
+.npm-card-desc{font-size:.85rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;flex:1}
+.npm-card-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.npm-card-tag{
+  padding:.18rem .6rem;border-radius:999px;font-size:.68rem;font-weight:600;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--muted);
+}
+.npm-card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px solid var(--border)}
+.npm-card-date{font-size:.72rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.npm-card-link{
+  font-size:.75rem;font-weight:700;color:var(--cc);padding:.3rem .75rem;
+  border-radius:6px;border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);
+  transition:all .2s;
+}
+.npm-card-link:hover{background:color-mix(in srgb,var(--cc) 12%,transparent);text-decoration:none}
 
-    .btn {
-      margin-top: 20px;
-      padding: 12px 24px;
-      background: #38bdf8;
-      color: black;
-      border-radius: 8px;
-      font-weight: bold;
-      display: inline-block;
-    }
+/* ══════════════════════════════════════════════════════════
+   PAGE 3 — FLUTTER/DART PACKAGES
+══════════════════════════════════════════════════════════ */
+.flutter-page{padding:2rem clamp(1rem,4vw,3rem) 4rem;max-width:1400px;margin:0 auto}
+.flutter-page-hero{text-align:center;padding:2.5rem 1rem 3rem;position:relative}
+.flutter-page-hero::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:700px;height:300px;
+  background:radial-gradient(ellipse,rgba(79,209,197,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.flutter-badge{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.4rem 1.25rem;
+  border-radius:999px;border:1px solid rgba(79,209,197,.35);background:rgba(79,209,197,.08);
+  font-size:.75rem;font-weight:700;color:var(--a6);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.flutter-hero-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;letter-spacing:-.03em;margin-bottom:.75rem}
+.flutter-hero-title span{
+  background:linear-gradient(135deg,#4fd1c5,#63b3ed,#9f7aea);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.flutter-hero-sub{color:var(--muted);font-size:1rem;margin-bottom:2.5rem}
+.flutter-stats-bar{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.flutter-stat{text-align:center}
+.flutter-stat-num{font-size:1.8rem;font-weight:900;color:var(--a6);line-height:1}
+.flutter-stat-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
 
-    /* SECTIONS */
-    section {
-      padding: 100px 60px;
-    }
+/* publisher banner */
+.publisher-banner{
+  border-radius:12px;border:1px solid rgba(79,209,197,.2);background:rgba(79,209,197,.05);
+  padding:1.25rem 1.75rem;display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;
+  flex-wrap:wrap;
+}
+.pub-icon{font-size:1.75rem}
+.pub-text{flex:1}
+.pub-title{font-size:.88rem;font-weight:700;color:var(--a6);margin-bottom:.2rem}
+.pub-link{font-size:.8rem;color:var(--muted)}
 
-    .section-title {
-      font-size: 32px;
-      margin-bottom: 20px;
-      border-left: 5px solid #38bdf8;
-      padding-left: 15px;
-    }
+/* flutter package cards */
+.flutter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.25rem}
+.fl-card{
+  --cc:var(--a6);
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--glass);
+  backdrop-filter:blur(18px);overflow:hidden;transition:all .3s;display:flex;flex-direction:column;
+}
+.fl-card:hover{transform:translateY(-4px);border-color:var(--cc);box-shadow:0 14px 44px rgba(0,0,0,.4),0 0 28px -8px var(--cc)}
+.fl-card-top{height:3px;background:linear-gradient(90deg,var(--cc),transparent)}
+.fl-card-body{padding:1.35rem;flex:1;display:flex;flex-direction:column}
+.fl-card-header{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.85rem}
+.fl-card-icon{
+  width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 25%,transparent),transparent);
+  border:1px solid color-mix(in srgb,var(--cc) 20%,transparent);
+}
+.fl-card-name{font-size:.95rem;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:.2rem;color:var(--text);line-height:1.2}
+.fl-card-sdk{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.3rem}
+.fl-sdk-badge{
+  font-size:.64rem;font-weight:700;padding:.1rem .45rem;border-radius:4px;
+  background:color-mix(in srgb,var(--cc) 15%,transparent);
+  color:var(--cc);border:1px solid color-mix(in srgb,var(--cc) 25%,transparent);
+}
+.fl-card-desc{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:.85rem;flex:1}
+.fl-card-stats{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem}
+.fl-stat-chip{
+  display:flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:6px;
+  background:rgba(0,0,0,.3);border:1px solid var(--border);font-size:.72rem;
+}
+.fl-stat-val{font-weight:700;color:var(--cc)}
+.fl-stat-key{color:var(--muted)}
+.fl-card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px solid var(--border)}
+.fl-card-date{font-size:.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.fl-card-link{
+  font-size:.73rem;font-weight:700;color:var(--cc);padding:.28rem .7rem;
+  border-radius:6px;border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);
+  transition:all .2s;
+}
+.fl-card-link:hover{background:color-mix(in srgb,var(--cc) 12%,transparent);text-decoration:none}
 
-    /* GRID */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
+/* category headers */
+.cat-header{
+  display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.25rem;
+  padding-bottom:.75rem;border-bottom:1px solid var(--border);
+}
+.cat-icon{font-size:1.4rem}
+.cat-title{font-size:1.1rem;font-weight:700}
+.cat-count{
+  font-size:.72rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;
+  background:rgba(79,209,197,.1);color:var(--a6);border:1px solid rgba(79,209,197,.2);
+}
 
-    .card {
-      background: #111827;
-      padding: 20px;
-      border-radius: 12px;
-      transition: 0.3s;
-    }
+/* ══════════════════════════════════════════════════════════
+   MARQUEE / TECH STRIP
+══════════════════════════════════════════════════════════ */
+.marquee-wrap{overflow:hidden;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:linear-gradient(90deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%)}
+.marquee-label{text-align:center;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.marquee-track{display:flex;gap:1.5rem;animation:marquee 28s linear infinite;width:max-content}
+.marquee-track2{animation-direction:reverse;animation-duration:22s}
+.marquee-item{
+  display:flex;align-items:center;gap:.55rem;padding:.45rem 1.1rem;border-radius:999px;
+  border:1px solid var(--border);background:var(--glass);
+  font-size:.8rem;font-weight:600;color:var(--muted);white-space:nowrap;
+}
+.marquee-item span{font-size:1rem}
 
-    .card:hover {
-      transform: translateY(-5px);
-    }
+/* ══════════════════════════════════════════════════════════
+   CONTACT FOOTER
+══════════════════════════════════════════════════════════ */
+.contact-section{
+  max-width:900px;margin:0 auto;padding:4rem clamp(1.5rem,5vw,4rem) 5rem;text-align:center;
+}
+.contact-card{
+  border-radius:var(--radius);border:1px solid var(--border-glow);background:var(--glass);
+  backdrop-filter:blur(20px);padding:3rem;
+  background:linear-gradient(135deg,rgba(99,179,237,.06),rgba(159,122,234,.04));
+}
+.contact-title{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-.025em;margin-bottom:.75rem}
+.contact-sub{color:var(--muted);font-size:.95rem;margin-bottom:2rem}
+.contact-links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.c-link{
+  display:flex;align-items:center;gap:.5rem;padding:.65rem 1.35rem;border-radius:10px;
+  font-size:.85rem;font-weight:700;border:1px solid var(--border-glow);color:var(--text);
+  transition:all .25s;
+}
+.c-link:hover{background:var(--glass2);transform:translateY(-2px);text-decoration:none;color:var(--a1)}
+.c-link-icon{font-size:1rem}
+.contact-available{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;
+  color:var(--a3);padding:.35rem 1rem;border-radius:999px;
+  border:1px solid rgba(72,187,120,.25);background:rgba(72,187,120,.08);
+}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:var(--a3);box-shadow:0 0 8px var(--a3);animation:pulse 2s infinite}
 
-    footer {
-      text-align: center;
-      padding: 40px;
-      color: #64748b;
-      border-top: 1px solid #1f2937;
-    }
-  </style>
+/* footer */
+footer{text-align:center;padding:2.5rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border)}
+footer strong{color:var(--a1)}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════════════════ */
+@keyframes fadeSlideDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(6px) rotate(45deg)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.anim-in{animation:fadeIn .5s ease both}
+
+/* ══════════════════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border-glow);border-radius:3px}
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════ */
+@media(max-width:600px){
+  .nav-tabs .nav-tab:not(.always){display:none}
+  .hero-stats{gap:1rem}
+  .stat-div{display:none}
+  .npm-grid,.flutter-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-<div class="navbar">
-  <h1>Brahim Dev</h1>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+<canvas id="canvas-bg"></canvas>
+
+<!-- ══════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('page1')">
+    <div class="nav-logo-icon">⚡</div>
+    <span class="nav-logo-text">Brahim · Dev</span>
   </div>
+  <div class="nav-tabs">
+    <button class="nav-tab always active" onclick="showPage('page1')">🧑‍💻 Profile</button>
+    <button class="nav-tab" onclick="showPage('page2')">📦 npm (17+)</button>
+    <button class="nav-tab" onclick="showPage('page3')">🎯 Flutter (50+)</button>
+  </div>
+  <div class="nav-links-ext">
+    <a href="https://github.com/Brah-Timo" target="_blank" class="nav-ext-btn">GitHub</a>
+    <a href="/cdn-cgi/l/email-protection#e78595868f8e8a938e8a829d808f8e8982c98a868e8ba7808a868e8bc984888a" class="nav-ext-btn">Hire Me</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 1 — PROFILE
+══════════════════════════════════════════════════════ -->
+<div id="page1" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for Work · Senior Software Engineer
+    </div>
+    <h1 class="hero-name"><span class="g">Brahim</span> Timezghine</h1>
+    <p class="hero-title">&gt; Python · C# · Flutter · SQL Server · ERP · Open Source</p>
+    <p class="hero-sub">
+      15+ years building enterprise-level systems, ERP solutions, AI-powered tools,
+      and cutting-edge open source packages for Dart, Flutter &amp; Node.js ecosystems.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('page2')">📦 View npm Packages</button>
+      <button class="btn-outline" onclick="showPage('page3')">🎯 Flutter Packages</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Years Exp.</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Flutter Pkgs</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">17+</div><div class="stat-label">npm Pkgs</div></div>
+      <div class="stat-div"></div>
+      <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Systems Built</div></div>
+    </div>
+  </section>
+
+  <!-- TECH MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-label">Technology Stack</div>
+    <div class="marquee-track" id="m1"></div>
+    <br>
+    <div class="marquee-track marquee-track2" id="m2"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-avatar">👨‍💻</div>
+        <div class="about-name">Brahim Timezghine</div>
+        <div class="about-role">Senior Software Engineer</div>
+        <div class="info-row"><span class="info-icon">🏢</span> Founder · TIMSoftDZ</div>
+        <div class="info-row"><span class="info-icon">📍</span> Algeria</div>
+        <div class="info-row"><span class="info-icon">📧</span> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="472535262f2e2a332e2a223d202f2e2922692a262e2b07202a262e2b6924282a">[email&#160;protected]</a></div>
+        <div class="links-row">
+          <a href="https://github.com/Brah-Timo" target="_blank" class="profile-link">⚡ GitHub</a>
+          <a href="https://pub.dev/publishers/timsoftdz.com/packages" target="_blank" class="profile-link">🎯 pub.dev</a>
+          <a href="https://www.npmjs.com/~brahimtimezghine" target="_blank" class="profile-link">📦 npm</a>
+        </div>
+        <div class="about-highlight">
+          <div class="highlight-title">Open to Opportunities</div>
+          <ul class="highlight-list">
+            <li>Senior Software Engineering Roles</li>
+            <li>ERP / HR Payroll System Development</li>
+            <li>Flutter Mobile &amp; Desktop Apps</li>
+            <li>Backend Architecture (Node.js / .NET)</li>
+            <li>AI Integration &amp; LLM Automation</li>
+            <li>SQL Server Optimization</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="sec-eyebrow">About Me</div>
+        <div class="sec-title">Senior Engineer,<br>Open Source Advocate</div>
+        <p class="about-text">
+          I am a Senior Software Engineer with <strong>15+ years of experience</strong> building
+          enterprise-level applications, ERP systems, HR Payroll solutions, and AI-powered software tools.
+          Founder of <strong>TIMSoftDZ</strong>, where I design scalable software systems used in real business
+          environments across industries.
+        </p>
+        <p class="about-text">
+          Deeply passionate about open source development, I have published <strong>50+ Flutter/Dart packages</strong>
+          on pub.dev and <strong>17+ npm packages</strong>, covering everything from bare-metal Dart kernels and
+          production-grade databases to AI toolkits, security middleware, and ERP automation.
+        </p>
+        <p class="about-text">
+          My work spans from ultra-low-level systems (RAID filesystems in Dart, memory allocators with zero GC)
+          to high-level business tools (visual Odoo XML builders, resume generators, compliance reporters),
+          reflecting a unique breadth across the entire software stack.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section">
+    <div class="sec-eyebrow">Expertise</div>
+    <div class="sec-title">Skills &amp; Technologies</div>
+    <div class="sec-desc">Deep expertise across multiple languages, frameworks, and domains.</div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-tags"><span class="skill-tag">Django</span><span class="skill-tag">FastAPI</span><span class="skill-tag">AI/ML</span><span class="skill-tag">Automation</span></div></div>
+      <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">C# / .NET</div><div class="skill-tags"><span class="skill-tag">WinForms</span><span class="skill-tag">ASP.NET</span><span class="skill-tag">ERP</span><span class="skill-tag">HR Systems</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🎯</div><div class="skill-name">Flutter / Dart</div><div class="skill-tags"><span class="skill-tag">Mobile</span><span class="skill-tag">Desktop</span><span class="skill-tag">Web</span><span class="skill-tag">50+ Pkgs</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">SQL Server</div><div class="skill-tags"><span class="skill-tag">T-SQL</span><span class="skill-tag">Optimization</span><span class="skill-tag">SSRS</span><span class="skill-tag">DBA</span></div></div>
+      <div class="skill-card"><div class="skill-icon">📦</div><div class="skill-name">Node.js / npm</div><div class="skill-tags"><span class="skill-tag">Express</span><span class="skill-tag">Security</span><span class="skill-tag">APIs</span><span class="skill-tag">17+ Pkgs</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🏭</div><div class="skill-name">ERP / Odoo</div><div class="skill-tags"><span class="skill-tag">Modules</span><span class="skill-tag">Views</span><span class="skill-tag">Models</span><span class="skill-tag">XML</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🤖</div><div class="skill-name">AI / LLM</div><div class="skill-tags"><span class="skill-tag">Integration</span><span class="skill-tag">RAG</span><span class="skill-tag">Embeddings</span><span class="skill-tag">Agents</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🔐</div><div class="skill-name">Security</div><div class="skill-tags"><span class="skill-tag">SSRF</span><span class="skill-tag">Auth</span><span class="skill-tag">Fraud</span><span class="skill-tag">Compliance</span></div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp-section">
+    <div class="sec-eyebrow">Career</div>
+    <div class="sec-title">Professional Experience</div>
+    <div class="sec-desc" style="margin-bottom:2.5rem">15+ years of hands-on engineering across enterprise domains.</div>
+    <div class="exp-timeline">
+      <div class="exp-card">
+        <div class="exp-year-col"><div class="exp-dot"></div><div class="exp-year">Now</div><div class="exp-line"></div></div>
+        <div><div class="exp-company">TECHNO Stationery</div><div class="exp-role">Senior Software Engineer</div><div class="exp-desc">Developing HR &amp; Payroll systems in Python and C# WinForms. Managing SQL Server databases, optimizing enterprise workflows, and building business automation tools.</div></div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-year-col"><div class="exp-dot"></div><div class="exp-year">2020+</div><div class="exp-line"></div></div>
+        <div><div class="exp-company">TIMSoftDZ — Founder</div><div class="exp-role">Founder &amp; Lead Engineer</div><div class="exp-desc">Built ERP systems, accounting tools, and enterprise applications. Published 50+ Flutter packages and 17+ npm libraries. Serving clients across multiple industries with scalable software architectures.</div></div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-year-col"><div class="exp-dot"></div><div class="exp-year">2015+</div><div class="exp-line"></div></div>
+        <div><div class="exp-company">TAPIDOR</div><div class="exp-role">Software Developer</div><div class="exp-desc">Developed industrial management software and internal systems. Focused on process optimization and reliable system architecture for manufacturing environments.</div></div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-year-col"><div class="exp-dot"></div><div class="exp-year">Early</div></div>
+        <div><div class="exp-company">AIM CIM — Military IT</div><div class="exp-role">IT Systems Specialist</div><div class="exp-desc">Supported secure infrastructure systems and internal applications for military operations. High-reliability, mission-critical software environments.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="contact-card">
+      <div class="contact-title">Ready to Build Something Powerful?</div>
+      <div class="contact-sub">Open for senior engineering roles, freelance projects, ERP systems, and open-source collaboration.</div>
+      <div class="contact-links">
+        <a href="/cdn-cgi/l/email-protection#3a58485b5253574e53575f405d5253545f14575b53567a5d575b535614595557" class="c-link"><span class="c-link-icon">📧</span> Email Me</a>
+        <a href="https://github.com/Brah-Timo" target="_blank" class="c-link"><span class="c-link-icon">⚡</span> GitHub</a>
+        <a href="https://pub.dev/publishers/timsoftdz.com/packages" target="_blank" class="c-link"><span class="c-link-icon">🎯</span> pub.dev</a>
+        <a href="https://www.npmjs.com/~brahimtimezghine" target="_blank" class="c-link"><span class="c-link-icon">📦</span> npm Profile</a>
+      </div>
+      <div class="contact-available"><span class="avail-dot"></span> Available for New Projects</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Brahim Timezghine</strong> · Senior Software Engineer · TIMSoftDZ</p>
+    <p style="margin-top:.4rem">Python · C# · Flutter · SQL Server · Open Source</p>
+  </footer>
 </div>
 
-<!-- HERO -->
-<div class="hero">
-  <h2>Brahim Timezghine</h2>
-  <p>Senior Software Engineer | Python • C# • Flutter • SQL Server • ERP Systems • Open Source Developer</p>
-  <a href="#projects" class="btn">View My Work</a>
+<!-- ══════════════════════════════════════════════════════
+     PAGE 2 — NPM PACKAGES
+══════════════════════════════════════════════════════ -->
+<div id="page2" class="page">
+  <div class="pkg-page">
+    <div class="pkg-page-hero">
+      <div class="npm-badge">📦 npm Registry · brahimtimezghine</div>
+      <h1 class="npm-hero-title"><span>17+ npm Packages</span><br>Node.js Open Source</h1>
+      <p class="npm-hero-sub">Security middleware, DevOps tools, database engines, and enterprise automation — production-ready npm packages.</p>
+      <div class="npm-stats-bar">
+        <div class="npm-stat"><div class="npm-stat-num">17+</div><div class="npm-stat-lbl">Published Packages</div></div>
+        <div class="npm-stat"><div class="npm-stat-num">2</div><div class="npm-stat-lbl">Weeks Active</div></div>
+        <div class="npm-stat"><div class="npm-stat-num">∞</div><div class="npm-stat-lbl">Production Ready</div></div>
+      </div>
+      <a href="https://www.npmjs.com/~brahimtimezghine" target="_blank" class="btn-primary" style="display:inline-flex">View on npm ↗</a>
+    </div>
+
+    <div class="pkg-filter-bar">
+      <button class="pkg-filter-btn on" onclick="filterNpm('all',this)">All (17+)</button>
+      <button class="pkg-filter-btn" onclick="filterNpm('security',this)">🔐 Security</button>
+      <button class="pkg-filter-btn" onclick="filterNpm('devops',this)">⚙️ DevOps</button>
+      <button class="pkg-filter-btn" onclick="filterNpm('database',this)">🗄️ Database</button>
+      <button class="pkg-filter-btn" onclick="filterNpm('ecommerce',this)">🛒 E-Commerce</button>
+      <button class="pkg-filter-btn" onclick="filterNpm('performance',this)">⚡ Performance</button>
+    </div>
+
+    <div class="npm-grid" id="npm-grid"></div>
+  </div>
+  <footer><p>© 2026 <strong>Brahim Timezghine</strong> · <a href="https://www.npmjs.com/~brahimtimezghine" target="_blank">npmjs.com/~brahimtimezghine</a></p></footer>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <h2 class="section-title">About Me</h2>
-  <p>
-    I am a Senior Software Engineer with 15+ years of experience building enterprise-level applications,
-    ERP systems, HR Payroll solutions, and AI-powered software tools.
-  </p>
-
-  <p>
-    Founder of TIMSoftDZ, where I design scalable software systems used in real business environments.
-    Passionate about open source development and modern software architecture.
-  </p>
-</section>
-<!-- ===================== SKILLS ===================== -->
-<section id="skills">
-  <h2 class="section-title">Skills & Technologies</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>Programming</h3>
-      <p>Python, C#, Dart, TypeScript, JavaScript</p>
+<!-- ══════════════════════════════════════════════════════
+     PAGE 3 — FLUTTER / DART PACKAGES
+══════════════════════════════════════════════════════ -->
+<div id="page3" class="page">
+  <div class="flutter-page">
+    <div class="flutter-page-hero">
+      <div class="flutter-badge">🎯 pub.dev · timsoftdz.com &amp; brahimtimezghine</div>
+      <h1 class="flutter-hero-title"><span>50+ Flutter &amp; Dart</span><br>Open Source Packages</h1>
+      <p class="flutter-hero-sub">Enterprise SDKs, AI toolkits, database engines, UI frameworks, and system-level packages for the Dart ecosystem.</p>
+      <div class="flutter-stats-bar">
+        <div class="flutter-stat"><div class="flutter-stat-num">50+</div><div class="flutter-stat-lbl">Published Packages</div></div>
+        <div class="flutter-stat"><div class="flutter-stat-num">2</div><div class="flutter-stat-lbl">Publishers</div></div>
+        <div class="flutter-stat"><div class="flutter-stat-num">100K+</div><div class="flutter-stat-lbl">Downloads</div></div>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Frontend</h3>
-      <p>Flutter, React, HTML, CSS, Material UI</p>
+    <div class="publisher-banner">
+      <div class="pub-icon">🏢</div>
+      <div class="pub-text">
+        <div class="pub-title">Verified Publisher: timsoftdz.com</div>
+        <div class="pub-link"><a href="https://pub.dev/publishers/timsoftdz.com/packages" target="_blank">pub.dev/publishers/timsoftdz.com/packages ↗</a></div>
+      </div>
+      <a href="https://pub.dev/my-packages" target="_blank" class="profile-link" style="flex-shrink:0">All Packages ↗</a>
     </div>
 
-    <div class="card">
-      <h3>Backend</h3>
-      <p>Node.js, ASP.NET Core, REST APIs</p>
-    </div>
-
-    <div class="card">
-      <h3>Databases</h3>
-      <p>SQL Server, SQLite, PostgreSQL, MySQL</p>
-    </div>
-
-    <div class="card">
-      <h3>Enterprise Systems</h3>
-      <p>ERP, HR Payroll, Accounting Systems</p>
-    </div>
-
-    <div class="card">
-      <h3>AI & Tools</h3>
-      <p>AI Integration, Automation, LLM APIs</p>
-    </div>
-
+    <div id="flutter-grid"></div>
   </div>
-</section>
+  <footer><p>© 2026 <strong>Brahim Timezghine</strong> · <a href="https://pub.dev/publishers/timsoftdz.com/packages" target="_blank">pub.dev/publishers/timsoftdz.com</a></p></footer>
+</div>
 
-<!-- ===================== EXPERIENCE ===================== -->
-<section id="experience">
-  <h2 class="section-title">Experience</h2>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ══════════════════════════════════════════════════════════
+   CANVAS PARTICLES
+══════════════════════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('canvas-bg'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<90;i++)pts.push({x:Math.random()*5000,y:Math.random()*5000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.3,o:Math.random()*.5+.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x%W,p.y%H,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(99,179,237,${p.o})`;ctx.fill();
+    });
+    // connections
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(99,179,237,${.08*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke()}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
-  <div class="card">
-    <h3>Senior Software Engineer - TECHNO Stationery</h3>
-    <p>Developing HR & Payroll systems using Python and C# WinForms.</p>
-    <p>Managing SQL Server databases and optimizing enterprise workflows.</p>
-  </div>
+/* ══════════════════════════════════════════════════════════
+   PAGE SWITCHER
+══════════════════════════════════════════════════════════ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx={page1:0,page2:1,page3:2}[id];
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-  <div class="card">
-    <h3>Founder - TIMSoftDZ</h3>
-    <p>Built ERP systems, accounting tools, and enterprise applications.</p>
-    <p>Published 50+ Flutter packages and multiple Node.js libraries.</p>
-  </div>
+/* ══════════════════════════════════════════════════════════
+   MARQUEE DATA
+══════════════════════════════════════════════════════════ */
+const tech1=[['🐍','Python'],['⚡','C#'],['🎯','Dart'],['📦','Node.js'],['🗄️','SQL Server'],['🏭','ERP / Odoo'],['🤖','AI / LLM'],['🔐','Security'],['🌐','REST API'],['☁️','Cloud']];
+const tech2=[['🎨','Flutter'],['💻','WinForms'],['⚛️','React'],['🗃️','SQLite'],['🐘','PostgreSQL'],['🔑','JWT / Auth'],['📊','SSRS'],['🛡️','SSRF Shield'],['📈','Analytics'],['🔄','CI/CD']];
+function buildMarquee(id,data){
+  const t=document.getElementById(id);
+  const doubled=[...data,...data];
+  t.innerHTML=doubled.map(([e,l])=>`<div class="marquee-item"><span>${e}</span>${l}</div>`).join('');
+}
+buildMarquee('m1',tech1);buildMarquee('m2',tech2);
 
-  <div class="card">
-    <h3>Software Developer - TAPIDOR</h3>
-    <p>Developed industrial management software and internal systems.</p>
-  </div>
+/* ══════════════════════════════════════════════════════════
+   NPM PACKAGES DATA
+══════════════════════════════════════════════════════════ */
+const npmPackages=[
+  {name:'ssrf-shield',icon:'🛡️',version:'1.0.0',cat:'security',desc:'Block SSRF attacks in one line. Production-ready middleware for Express/Fastify/Hono/Koa. Covers IPv4, IPv6, DNS rebinding, cloud metadata, octal/hex IPs, gopher, and 200+ bypass techniques.',tags:['Express','Fastify','Hono','Koa','Security'],days:'4 days ago',color:'#3B82F6'},
+  {name:'chargeback-guard',icon:'💳',version:'2.0.0',cat:'ecommerce',desc:'Ultra Pro chargeback protection for e-commerce. Automatically collects evidence, detects disputes, and submits AI-powered replies to banks via Stripe/PayPal webhooks.',tags:['Stripe','PayPal','E-Commerce','Fraud'],days:'2 days ago',color:'#10B981'},
+  {name:'coupon-guard',icon:'🎟️',version:'1.0.0',cat:'ecommerce',desc:'Ultra-Pro coupon protection system — prevents discount code leaks, unauthorized distribution and coupon fraud with multi-layer security and intelligent leak detection.',tags:['Security','E-Commerce','Fraud','Middleware'],days:'2 days ago',color:'#F59E0B'},
+  {name:'queue-bull',icon:'📋',version:'1.0.0',cat:'database',desc:'Persistent job queue backed by SQLite. No Redis. No lost jobs. Ever. Lightweight drop-in for production queue systems without infrastructure overhead.',tags:['Queue','SQLite','Jobs','Background'],days:'2 days ago',color:'#8B5CF6'},
+  {name:'refund-spam',icon:'🚫',version:'1.0.0',cat:'ecommerce',desc:'Ultra Pro fraud detection for digital course marketplaces — multi-layer AI behavioral fingerprinting, auto-ban, evidence collection & payment gateway integration.',tags:['Fraud','AI','E-Learning','Detection'],days:'2 days ago',color:'#EF4444'},
+  {name:'uptime-telegram',icon:'📡',version:'1.0.0',cat:'devops',desc:'Ultra-pro real-time uptime monitoring with Telegram voice alerts, bot notifications, SMS fallback, live dashboard, CLI — because email is too slow when your site goes down.',tags:['Monitoring','Telegram','Uptime','CLI'],days:'2 days ago',color:'#06B6D4'},
+  {name:'@brahimtimezghine/screenshot-api',icon:'📸',version:'1.0.0',cat:'performance',desc:'Ultra-fast, memory-efficient Node.js screenshot service — 200MB RAM vs 8GB for vanilla Puppeteer. Drop-in API for high-volume screenshot generation.',tags:['Screenshot','Puppeteer','Performance','API'],days:'2 days ago',color:'#A78BFA'},
+  {name:'sql-slow',icon:'🐢',version:'2.0.0',cat:'database',desc:'Ultra Pro SQL slow-query detector with AI optimization, multi-channel alerts, real-time dashboard and deep analytics. Profile and fix database bottlenecks automatically.',tags:['SQL','Performance','Analytics','Alerts'],days:'2 days ago',color:'#F97316'},
+  {name:'api-mock-core',icon:'🔌',version:'1.6.0',cat:'devops',desc:'Instant mock REST server from a JSON file. Zero config, zero wait. Built for frontend developers who cannot wait for the backend.',tags:['Mock','REST','API','Dev Tools'],days:'6 days ago',color:'#22D3EE'},
+  {name:'process-guard',icon:'⚙️',version:'1.0.0',cat:'devops',desc:'Ultra-lightweight process manager with auto-restart, real-time monitoring, multi-channel notifications, live dashboard, and cloud sync — the PM2 alternative that just works.',tags:['Process Manager','Monitoring','Restart','PM2-alt'],days:'5 days ago',color:'#34D399'},
+  {name:'db-migrate-ts-monorepo',icon:'🔄',version:'1.0.0',cat:'database',desc:'Type-safe database migrations powered by Zod and TypeScript — Monorepo root. Schema-first, compile-time validated migration framework.',tags:['TypeScript','Zod','Migrations','Monorepo'],days:'5 days ago',color:'#60A5FA'},
+  {name:'webhook-retry',icon:'🔁',version:'1.0.0',cat:'devops',desc:'Ultra-pro smart webhook retry engine with exponential backoff, dead letter queues, circuit breaker, idempotency, and real-time dashboard for reliable webhook delivery.',tags:['Webhooks','Retry','Circuit Breaker','Queue'],days:'5 days ago',color:'#F472B6'},
+  {name:'morphschemax',icon:'🦋',version:'1.0.0',cat:'database',desc:'Zero-downtime database schema migration framework for PostgreSQL and MySQL. Dual-write, shadow-read, and expand-contract strategies built-in.',tags:['PostgreSQL','MySQL','Migrations','Zero-downtime'],days:'5 days ago',color:'#A3E635'},
+  {name:'csv-super',icon:'📊',version:'1.0.0',cat:'performance',desc:'Read a 10GB CSV file without crashing RAM — Streaming CSV parser with fixed 50MB memory footprint. Production-grade for big data pipelines.',tags:['CSV','Streaming','Performance','Big Data'],days:'4 days ago',color:'#FBBF24'},
+  {name:'memflux',icon:'🧠',version:'1.0.0',cat:'performance',desc:'Intelligent AI response caching middleware — reduce costs and latency for LLM-powered applications. Smart semantic caching for OpenAI, Anthropic and more.',tags:['AI','Cache','LLM','Middleware'],days:'4 days ago',color:'#C084FC'},
+  {name:'log-search',icon:'🔍',version:'1.0.0',cat:'devops',desc:'Search through 50GB log files in under a second. 1M lines/sec indexed search engine for DevOps engineers. Built for production log analysis at scale.',tags:['Logs','Search','DevOps','Performance'],days:'4 days ago',color:'#2DD4BF'},
+  {name:'pdf-signature-monorepo',icon:'✍️',version:'1.0.0',cat:'security',desc:'Legal PDF e-signatures — monorepo root. Legally binding digital signature solution with audit trails, certificate management, and compliance support.',tags:['PDF','Signature','Legal','E-Sign'],days:'4 days ago',color:'#FB7185'},
+];
 
-  <div class="card">
-    <h3>Military IT Systems - AIM CIM</h3>
-    <p>Supported secure infrastructure systems and internal applications.</p>
-  </div>
+let activeFilter='all';
+function filterNpm(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.pkg-filter-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderNpm();
+}
+function renderNpm(){
+  const grid=document.getElementById('npm-grid');
+  const filtered=activeFilter==='all'?npmPackages:npmPackages.filter(p=>p.cat===activeFilter);
+  grid.innerHTML=filtered.map(p=>`
+    <article class="npm-card anim-in" style="--cc:${p.color}">
+      <div class="npm-card-top"></div>
+      <div class="npm-card-body">
+        <div class="npm-card-header">
+          <div class="npm-card-icon">${p.icon}</div>
+          <div>
+            <div class="npm-card-name">${p.name}</div>
+            <span class="npm-card-version">v${p.version}</span>
+          </div>
+        </div>
+        <div class="npm-card-desc">${p.desc}</div>
+        <div class="npm-card-tags">${p.tags.map(t=>`<span class="npm-card-tag">${t}</span>`).join('')}</div>
+        <div class="npm-card-footer">
+          <span class="npm-card-date">⏰ ${p.days}</span>
+          <a href="https://www.npmjs.com/package/${encodeURIComponent(p.name)}" target="_blank" class="npm-card-link">npm ↗</a>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+renderNpm();
 
-</section>
+/* ══════════════════════════════════════════════════════════
+   FLUTTER / DART PACKAGES DATA — CATEGORIZED
+══════════════════════════════════════════════════════════ */
+const flutterCategories=[
+  {
+    icon:'🏢',title:'Enterprise & Core SDKs',pkgs:[
+      {name:'timsoftdz_core',icon:'🏗️',desc:'Enterprise-grade core library — Result pattern, unified exception hierarchy, structured logging, interceptor-based HTTP client, contract-driven key-value storage.',tags:['Dart','Flutter'],sdk:['Dart','Flutter'],likes:4,points:145,color:'#63b3ed',days:'52 days ago'},
+      {name:'timsoftdz_network',icon:'🌐',desc:'Enterprise-grade HTTP networking framework. Interceptor-based, retry-safe, circuit-breaker support, Result<T> API, and zero-crash serialization. Inspired by Dio and Retrofit.',tags:['Dart','Flutter','HTTP'],sdk:['Dart','Flutter'],likes:4,points:150,color:'#63b3ed',days:'52 days ago'},
+      {name:'timsoft_os',icon:'💻',desc:'TIMSoft Platform OS — Backend-less Application Engine. Local-first database with Sync, Auth, Realtime, RBAC, and Admin tools. No external server required.',tags:['Flutter','Local-first','RBAC'],sdk:['Dart','Flutter'],likes:2,points:120,color:'#9f7aea',days:'51 days ago'},
+    ]
+  },
+  {
+    icon:'🤖',title:'AI & Machine Learning',pkgs:[
+      {name:'ultra_flutter_ai',icon:'🤖',desc:'Production-grade AI toolkit for Flutter & Dart. Embeddings, LLM inference, vector search, RAG pipelines, prompt orchestration, AI agents (ReAct), streaming, tool calling, multi-provider plugin architecture.',tags:['AI','LLM','RAG','Embeddings'],sdk:['Flutter'],likes:2,points:130,color:'#9f7aea',days:'41 days ago'},
+      {name:'offline_ml_pipeline',icon:'🧬',desc:'Train, validate, and export ML models on-device from CSV to .tflite with full privacy — no server or internet, powered by ONNX Runtime and Dart FFI.',tags:['ML','On-Device','ONNX','FFI'],sdk:['Flutter'],likes:0,points:120,color:'#a78bfa',days:'8 days ago'},
+      {name:'consciousness_sim',icon:'🧠',desc:'Advanced Dart library simulating machine consciousness based on Global Workspace Theory. Sophisticated information-processing model mimicking attention mechanisms and memory systems.',tags:['AI','Cognitive','Research'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#c084fc',days:'17 days ago'},
+    ]
+  },
+  {
+    icon:'🗄️',title:'Database & Storage',pkgs:[
+      {name:'nebula_db',icon:'🌌',desc:'Production-grade relational database engine in pure Dart. Features: WAL, MVCC, B-Tree indexing, SQL execution, and crash recovery. Full embedded DB for any Dart app.',tags:['Database','SQL','Embedded'],sdk:['Dart','Flutter'],likes:3,points:120,color:'#4fd1c5',days:'50 days ago'},
+      {name:'sqlite_ultra',icon:'🗃️',desc:'Type-safe SQLite wrapper for Flutter with auto migrations, reactive tables, smart caching, typed queries, and isolate-based background execution.',tags:['SQLite','ORM','Reactive'],sdk:['Flutter'],likes:0,points:140,color:'#2dd4bf',days:'19 days ago'},
+      {name:'sql_lite_builder',icon:'🔧',desc:'Type-safe, fluent SQL query builder for Flutter/sqflite — clean composable queries without raw SQL strings, automatic parameterization and SQL injection protection.',tags:['SQLite','Query Builder','sqflite'],sdk:['Flutter'],likes:0,points:140,color:'#34d399',days:'19 days ago'},
+      {name:'quantum_cache',icon:'⚡',desc:'High-performance pure Dart cache with L1 memory + L2 disk layers, adaptive ARC eviction, TTL, AES-256-GCM encryption, isolate safety, and zero native dependencies.',tags:['Cache','Performance','AES','Isolate'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#f6ad55',days:'19 days ago'},
+      {name:'supabase_flutter_ultra',icon:'☁️',desc:'Offline-first wrapper for Supabase Flutter with caching, offline write queue, delta sync, and conflict resolution — fully compatible with existing Supabase APIs.',tags:['Supabase','Offline-first','Sync'],sdk:['Flutter'],likes:0,points:140,color:'#6ee7b7',days:'7 days ago'},
+    ]
+  },
+  {
+    icon:'🎨',title:'UI & Animations',pkgs:[
+      {name:'flutter_chats_ui',icon:'💬',desc:'Production-grade ultra-advanced chat UI framework for Flutter. Plugin-based message types, command-based undo/redo, transport-agnostic, optimistic UI, offline outbox, threads, reactions.',tags:['Chat','UI','Messaging','Realtime'],sdk:['Flutter'],likes:10,points:120,color:'#63b3ed',days:'43 days ago'},
+      {name:'ui_animations_pro',icon:'🎬',desc:'Production-grade cinematic UI Animations framework. Plugin-based Transitions, Composable Choreographer, Timeline Sequencer, Spring Physics Engine, Performance Monitor.',tags:['Animations','Transitions','Physics','UI'],sdk:['Flutter'],likes:3,points:130,color:'#f472b6',days:'41 days ago'},
+      {name:'three_d_ui_builder',icon:'🧊',desc:'Build futuristic 3D UIs in Flutter with buttons, flipping cards, cube containers using a simple Flutter-style API. No OpenGL required, works across iOS, Android, Web, Desktop.',tags:['3D','UI','Widgets','Animations'],sdk:['Flutter'],likes:0,points:130,color:'#a78bfa',days:'8 days ago'},
+      {name:'tailwind_ui_flutter',icon:'🎨',desc:'Tailwind CSS-inspired utility-first styling for Flutter with chainable widget extensions, Tailwind v4 colors, reusable styles, dark mode support, and zero dependencies.',tags:['Tailwind','UI','Styling','Dark Mode'],sdk:['Flutter'],likes:0,points:160,color:'#38bdf8',days:'7 days ago'},
+    ]
+  },
+  {
+    icon:'⚡',title:'Performance & Memory',pkgs:[
+      {name:'zero_gc_allocator',icon:'🔩',desc:'Ultra-high-performance manual memory management for Dart/Flutter using FFI — arena, pool, and slab allocators outside the Dart GC for zero GC pressure and O(1) allocation latency.',tags:['FFI','Memory','Performance','Native'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#fbbf24',days:'17 days ago'},
+      {name:'frame_scheduler',icon:'🖥️',desc:'Smart FPS-aware task scheduler for Flutter that monitors frame performance and dynamically prioritizes, delays, or drops expensive tasks to maintain smooth animations.',tags:['Performance','FPS','Scheduler','Games'],sdk:['Flutter'],likes:0,points:150,color:'#f97316',days:'19 days ago'},
+      {name:'object_pool',icon:'🏊',desc:'High-performance generic object pool for Dart/Flutter that reduces GC pressure by reusing pre-allocated objects — ideal for games, animations, and particle systems.',tags:['Performance','GC','Games','Memory'],sdk:['Dart','Flutter'],likes:0,points:150,color:'#fb923c',days:'19 days ago'},
+      {name:'memory_mapped_list',icon:'📋',desc:'High-performance memory-mapped List for Dart that handles very large datasets with minimal, constant RAM usage. Perfect for big data processing in Flutter.',tags:['Memory','Performance','Data','File I/O'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#fdba74',days:'19 days ago'},
+      {name:'cpu_throttle',icon:'🔥',desc:'Execute heavy Dart computations without freezing the UI. Control CPU usage, monitor progress, cancel tasks, and get detailed performance metrics.',tags:['CPU','Async','Performance','Background'],sdk:['Dart','Flutter'],likes:0,points:160,color:'#ef4444',days:'16 days ago'},
+    ]
+  },
+  {
+    icon:'🌐',title:'Networking & APIs',pkgs:[
+      {name:'smart_network',icon:'📡',desc:'Production-ready networking layer for Flutter with smart retries, advanced caching, request deduplication, offline support, automatic token refresh, batching, and Dio integration.',tags:['Networking','HTTP','Dio','Cache'],sdk:['Flutter'],likes:0,points:120,color:'#22d3ee',days:'19 days ago'},
+      {name:'smart_retry',icon:'🔁',desc:'Production-ready retry library for Dart/Flutter featuring exponential backoff, advanced jitter, conditional retries, typed exceptions, event streams.',tags:['Retry','Network','Backoff','Resilience'],sdk:['Dart','Flutter'],likes:0,points:150,color:'#06b6d4',days:'19 days ago'},
+      {name:'nebula_api_studio',icon:'🔌',desc:'Professional Dart/Flutter Compiler + Runtime SDK. Convert OpenAPI 3.x / Swagger 2.0 specs into type-safe Dart SDKs with smart caching, retry, plugin system, offline support.',tags:['OpenAPI','Swagger','Code Gen','SDK'],sdk:['Dart','Flutter'],likes:2,points:130,color:'#38bdf8',days:'50 days ago'},
+      {name:'quantum_upload',icon:'📤',desc:'Pure Dart package for reliable chunked file uploads with automatic resume, persistent session tracking, integrity verification, and seamless recovery from network interruptions.',tags:['Upload','Chunked','Resumable','Network'],sdk:['Flutter'],likes:0,points:160,color:'#7dd3fc',days:'18 days ago'},
+      {name:'deadline_future',icon:'⏰',desc:'Dart package providing graceful timeout handling by returning cached or fallback values instead of throwing exceptions — ensuring resilient real-time applications.',tags:['Async','Timeout','Future','Resilience'],sdk:['Dart','Flutter'],likes:0,points:140,color:'#93c5fd',days:'18 days ago'},
+      {name:'p2p_dart',icon:'🔗',desc:'Production-ready Dart package for serverless peer-to-peer networking using WebRTC data channels and Kademlia-based DHT, enabling encrypted, NAT-traversing direct connections.',tags:['P2P','WebRTC','DHT','Encrypted'],sdk:['Dart','Flutter'],likes:0,points:120,color:'#60a5fa',days:'18 days ago'},
+    ]
+  },
+  {
+    icon:'🏭',title:'ERP & Enterprise / Odoo',pkgs:[
+      {name:'odoo_model_generator',icon:'🏭',desc:'Build full Odoo modules in seconds using a fluent Dart API. Generate models, views, manifests, and security files automatically. Massive productivity boost for Odoo developers.',tags:['Odoo','ERP','Code Gen','Flutter'],sdk:['Flutter'],likes:0,points:140,color:'#6C47FF',days:'8 days ago'},
+      {name:'odoo_view_builder_flutter',icon:'🖼️',desc:'Professional visual editor for building Odoo XML views via Drag & Drop. Supports Form, Tree and Kanban views with real-time XML preview and export.',tags:['Odoo','Visual Editor','XML','ERP'],sdk:['Flutter'],likes:0,points:130,color:'#7c3aed',days:'8 days ago'},
+      {name:'mssql_dynamic_join',icon:'🔀',desc:'Automatic SQL JOIN engine for Dart/Flutter. Define relationships once, and it discovers JOIN paths, generates parameterized SQL, and executes queries automatically.',tags:['SQL Server','JOIN','ORM','Query Builder'],sdk:['Dart','Flutter'],likes:0,points:150,color:'#8b5cf6',days:'16 days ago'},
+    ]
+  },
+  {
+    icon:'🔍',title:'Debugging & Testing',pkgs:[
+      {name:'time_travel_debugger',icon:'⏳',desc:'Ultra-Pro time-travel debugger for Dart & Flutter — records state changes and lets you rewind execution step-by-step to inspect variables, memory, and app state at any point.',tags:['Debugging','Time-Travel','State','Flutter'],sdk:['Flutter'],likes:0,points:140,color:'#f59e0b',days:'18 days ago'},
+      {name:'crash_forensics',icon:'🔬',desc:'Lightweight Flutter/Dart crash reporter that captures stack traces, logs, variables, device info, and user actions at the moment of crash, saving everything locally as structured data.',tags:['Crash','Debugging','Error','Logging'],sdk:['Flutter'],likes:0,points:140,color:'#ef4444',days:'16 days ago'},
+      {name:'chaos_monkey_dart',icon:'🐒',desc:'Flutter/Dart chaos engineering package that injects controlled failures (network delays, crashes, memory/CPU stress) to test app resilience in staging environments.',tags:['Testing','Chaos','Resilience','Staging'],sdk:['Dart','Flutter'],likes:0,points:140,color:'#fb7185',days:'16 days ago'},
+      {name:'query_analyzer',icon:'📈',desc:'Ultra Pro Query Analyzer — professional Dart package for automatic monitoring, profiling, and intelligent diagnosis of slow database queries.',tags:['Database','Profiling','Monitoring','Performance'],sdk:['Dart','Flutter'],likes:0,points:140,color:'#f97316',days:'16 days ago'},
+      {name:'dart_vm_injector',icon:'💉',desc:'Ultra-pro Dart package for injecting and evaluating expressions in live Dart VM isolates via VM Service (WebSocket/JSON-RPC) for advanced debugging and live inspection.',tags:['Dart VM','Debugging','Injection','WebSocket'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#a3e635',days:'18 days ago'},
+    ]
+  },
+  {
+    icon:'🏗️',title:'Architecture & Patterns',pkgs:[
+      {name:'flutter_microfrontend',icon:'🧩',desc:'Powerful, production-ready Flutter package for building large-scale applications using micro-frontend architecture. True module independence with lazy loading and dynamic module registration.',tags:['Architecture','Modular','Lazy Loading'],sdk:['Flutter'],likes:0,points:130,color:'#34d399',days:'19 days ago'},
+      {name:'jdiff',icon:'📝',desc:'Pure Dart implementation of RFC 6902 JSON Patch and RFC 6901 JSON Pointer. Diff, patch, and apply operations for JSON-like Dart objects. Ideal for sync apps and offline-first architectures.',tags:['JSON','Patch','RFC6902','Sync'],sdk:['Dart','Flutter'],likes:0,points:150,color:'#6ee7b7',days:'19 days ago'},
+      {name:'fuzzy_duplicate_detector',icon:'🔎',desc:'Lightweight Dart/Flutter package for detecting fuzzy duplicates in Arabic and English text using phonetic matching, edit distance, and similarity scoring.',tags:['NLP','Text','Arabic','Deduplication'],sdk:['Dart','Flutter'],likes:0,points:150,color:'#a3e635',days:'16 days ago'},
+      {name:'binary_patch',icon:'🗜️',desc:'Dart/Flutter library for creating and applying efficient binary diffs using the bsdiff algorithm, reducing update sizes with support for zstd, bzip2, and lzma compression.',tags:['Binary','Diff','Compression','Update'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#fcd34d',days:'16 days ago'},
+    ]
+  },
+  {
+    icon:'🔒',title:'Security & Compliance',pkgs:[
+      {name:'compliance_reporter',icon:'📋',desc:'Production-grade Dart package for compliance audit reports in PDF and Excel. Includes access logs, activity tracking, anomaly detection, risk scoring, and support for GDPR, SOC 2, ISO 27001.',tags:['Compliance','Audit','GDPR','PDF'],sdk:['Flutter'],likes:0,points:130,color:'#f87171',days:'16 days ago'},
+    ]
+  },
+  {
+    icon:'🖥️',title:'System-Level / Low-Level Dart',pkgs:[
+      {name:'kernel_dart',icon:'⚙️',desc:'Ultra-lightweight bare-metal kernel enabling Dart AOT apps to run directly on embedded ARM/x86 hardware without a traditional OS.',tags:['Kernel','Embedded','AOT','Bare-metal'],sdk:['Dart','Flutter'],likes:0,points:130,color:'#94a3b8',days:'18 days ago'},
+      {name:'filesystem_raid',icon:'💾',desc:'Professional Dart library implementing RAID 0/1/5 on the local filesystem with striping, mirroring, parity (XOR/Reed-Solomon), health monitoring, compression, and encryption.',tags:['RAID','Filesystem','Storage','Encryption'],sdk:['Dart','Flutter'],likes:0,points:120,color:'#64748b',days:'18 days ago'},
+    ]
+  },
+];
 
-<!-- ===================== SERVICES ===================== -->
-<section id="services">
-  <h2 class="section-title">Services</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>ERP Development</h3>
-      <p>Full enterprise resource planning systems for companies.</p>
+function renderFlutter(){
+  const grid=document.getElementById('flutter-grid');
+  grid.innerHTML=flutterCategories.map(cat=>`
+    <div class="cat-header">
+      <div class="cat-icon">${cat.icon}</div>
+      <div class="cat-title">${cat.title}</div>
+      <div class="cat-count">${cat.pkgs.length} packages</div>
     </div>
-
-    <div class="card">
-      <h3>HR Payroll Systems</h3>
-      <p>Automated payroll and HR management solutions.</p>
+    <div class="flutter-grid">
+      ${cat.pkgs.map(p=>`
+        <article class="fl-card anim-in" style="--cc:${p.color}">
+          <div class="fl-card-top"></div>
+          <div class="fl-card-body">
+            <div class="fl-card-header">
+              <div class="fl-card-icon">${p.icon}</div>
+              <div>
+                <div class="fl-card-name">${p.name}</div>
+                <div class="fl-card-sdk">${p.sdk.map(s=>`<span class="fl-sdk-badge">${s}</span>`).join('')}</div>
+              </div>
+            </div>
+            <div class="fl-card-desc">${p.desc}</div>
+            <div class="fl-card-stats">
+              <div class="fl-stat-chip"><span class="fl-stat-val">❤️ ${p.likes}</span><span class="fl-stat-key">likes</span></div>
+              <div class="fl-stat-chip"><span class="fl-stat-val">⭐ ${p.points}</span><span class="fl-stat-key">pts</span></div>
+            </div>
+            <div class="fl-card-footer">
+              <span class="fl-card-date">⏰ ${p.days}</span>
+              <a href="https://pub.dev/packages/${p.name}" target="_blank" class="fl-card-link">pub.dev ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join('')}
     </div>
-
-    <div class="card">
-      <h3>Mobile Apps</h3>
-      <p>Flutter cross-platform applications.</p>
-    </div>
-
-    <div class="card">
-      <h3>Backend Systems</h3>
-      <p>REST APIs and scalable backend architecture.</p>
-    </div>
-
-    <div class="card">
-      <h3>Database Optimization</h3>
-      <p>SQL Server tuning and performance optimization.</p>
-    </div>
-
-    <div class="card">
-      <h3>AI Integration</h3>
-      <p>LLM integration and automation workflows.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== STATS ===================== -->
-<section id="stats">
-  <h2 class="section-title">Achievements</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>15+</h3>
-      <p>Years Experience</p>
-    </div>
-
-    <div class="card">
-      <h3>50+</h3>
-      <p>Flutter Packages</p>
-    </div>
-
-    <div class="card">
-      <h3>17+</h3>
-      <p>npm Packages</p>
-    </div>
-
-    <div class="card">
-      <h3>100+</h3>
-      <p>Business Systems Built</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== START PROJECTS ===================== -->
-<section id="projects">
-  <h2 class="section-title">Featured Projects</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>Flutter Resume Builder</h3>
-      <p>ATS Resume generator with templates and PDF export.</p>
-    </div>
-
-    <div class="card">
-      <h3>nebula_db</h3>
-      <p>Pure Dart relational database engine.</p>
-    </div>
-
-    <div class="card">
-      <h3>timsoft_os</h3>
-      <p>Backend-less enterprise application framework.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ===================== PROJECTS (FULL) ===================== -->
-<section id="projects">
-  <h2 class="section-title">Open Source & Projects</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>Flutter Resume Builder</h3>
-      <p>Professional ATS Resume Builder with templates, PDF export, scoring system and desktop UI.</p>
-      <a href="https://github.com/Brah-Timo/Flutter-Resume-Builder-Desktop-App">GitHub Repo</a>
-    </div>
-
-    <div class="card">
-      <h3>nebula_db</h3>
-      <p>Pure Dart relational database engine with MVCC, WAL, indexing and SQL-like capabilities.</p>
-      <a href="https://pub.dev">pub.dev package</a>
-    </div>
-
-    <div class="card">
-      <h3>timsoft_os</h3>
-      <p>Backend-less application framework with Auth, RBAC, Realtime sync and local-first storage.</p>
-      <a href="https://github.com/Brah-Timo">GitHub</a>
-    </div>
-
-    <div class="card">
-      <h3>ultra_flutter_ai</h3>
-      <p>AI toolkit for Flutter including agents, embeddings, RAG systems and LLM streaming.</p>
-      <a href="https://pub.dev">View Package</a>
-    </div>
-
-    <div class="card">
-      <h3>Node.js Security Tools</h3>
-      <p>npm packages for API security, SSRF protection, SQL optimization and automation tools.</p>
-      <a href="https://www.npmjs.com/~brahimtimezghine">npm Profile</a>
-    </div>
-
-    <div class="card">
-      <h3>ERP & Payroll Systems</h3>
-      <p>Enterprise software systems used for HR, payroll, accounting and business automation.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== OPEN SOURCE SHOWCASE ===================== -->
-<section id="opensource">
-  <h2 class="section-title">Open Source Impact</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>50+ Flutter Packages</h3>
-      <p>Published on pub.dev covering enterprise, AI, database and UI systems.</p>
-    </div>
-
-    <div class="card">
-      <h3>17+ npm Packages</h3>
-      <p>Backend tools, security middleware and automation libraries for Node.js.</p>
-    </div>
-
-    <div class="card">
-      <h3>Enterprise Tools</h3>
-      <p>ERP systems, HR Payroll systems and business management software.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== TESTIMONIALS ===================== -->
-<section id="testimonials">
-  <h2 class="section-title">Testimonials</h2>
-
-  <div class="card">
-    <p>
-      "A highly skilled software engineer with strong expertise in enterprise systems and database optimization."
-    </p>
-    <h4>- Senior Manager</h4>
-  </div>
-
-  <div class="card">
-    <p>
-      "Delivered robust ERP and payroll systems with excellent performance and reliability."
-    </p>
-    <h4>- Business Client</h4>
-  </div>
-
-  <div class="card">
-    <p>
-      "Strong open-source contributor with high-quality Flutter and Node.js packages."
-    </p>
-    <h4>- Developer Community</h4>
-  </div>
-
-</section>
-
-<!-- ===================== LINKS SECTION ===================== -->
-<section id="links">
-  <h2 class="section-title">Links & Profiles</h2>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>GitHub</h3>
-      <a href="https://github.com/Brah-Timo">github.com/Brah-Timo</a>
-    </div>
-
-    <div class="card">
-      <h3>pub.dev</h3>
-      <a href="https://pub.dev/publishers/timsoftdz.com/packages">Flutter Packages</a>
-    </div>
-
-    <div class="card">
-      <h3>npm</h3>
-      <a href="https://www.npmjs.com/~brahimtimezghine">Node.js Packages</a>
-    </div>
-
-    <div class="card">
-      <h3>LinkedIn</h3>
-      <a href="https://linkedin.com">Professional Profile</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
-<section id="contact">
-  <h2 class="section-title">Contact Me</h2>
-
-  <div class="card">
-    <h3>Let's Work Together</h3>
-    <p>
-      I am open to senior software engineering roles, freelance projects,
-      ERP system development, and open-source collaboration.
-    </p>
-
-    <p>Email: <a href="mailto:brahimtimezghine.mail@gmail.com">brahimtimezghine.mail@gmail.com</a></p>
-
-    <p>
-      GitHub:
-      <a href="https://github.com/Brah-Timo">github.com/Brah-Timo</a>
-    </p>
-
-    <p>
-      pub.dev:
-      <a href="https://pub.dev/publishers/timsoftdz.com/packages">Flutter Packages</a>
-    </p>
-
-    <p>
-      npm:
-      <a href="https://www.npmjs.com/~brahimtimezghine">Node Packages</a>
-    </p>
-
-  </div>
-
-  <div class="card">
-    <h3>Hire / Collaboration</h3>
-    <p>
-      Available for:
-    </p>
-
-    <ul>
-      <li>Senior Software Engineering Roles</li>
-      <li>ERP / HR Payroll Systems</li>
-      <li>Flutter Mobile & Desktop Apps</li>
-      <li>Backend Architecture (Node.js / .NET)</li>
-      <li>AI Integration & Automation</li>
-      <li>Database Optimization (SQL Server)</li>
-    </ul>
-  </div>
-
-</section>
-
-<!-- ===================== CALL TO ACTION ===================== -->
-<section id="cta">
-  <h2 class="section-title">Ready to Build Something Powerful?</h2>
-
-  <div class="card" style="text-align:center;">
-    <h3>Let's Create Enterprise-Level Software Together</h3>
-
-    <p>
-      From ERP systems to AI-powered applications and scalable backend architectures.
-    </p>
-
-    <a href="mailto:brahimtimezghine.mail@gmail.com" class="btn">
-      Contact Me
-    </a>
-  </div>
-</section>
-
-<!-- ===================== FOOTER ===================== -->
-<footer>
-  <p>© 2026 Brahim Timezghine. All rights reserved.</p>
-  <p>Senior Software Engineer | Python • C# • Flutter • SQL Server • Open Source</p>
-</footer>
-
+  `).join('');
+}
+renderFlutter();
+</script>
 </body>
 </html>
